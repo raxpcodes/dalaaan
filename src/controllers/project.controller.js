@@ -4,7 +4,7 @@ import { ProjectMember } from "../models/projectMembers.models.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiResponse } from "../utils/api-response.js";
 import { apiError } from "../utils/api-error.js";
-import mongoose  from "mongoose";
+import mongoose from "mongoose";
 import { AvailableUserRoles, UserRolesEnum } from "../utils/constants.js";
 
 const getProjects = asyncHandler(async (req, res) => {
@@ -44,7 +44,7 @@ const getProjects = asyncHandler(async (req, res) => {
     },
     {
       $project: {
-        project: {
+        projectDetails: {
           _id: 1,
           name: 1,
           description: 1,
@@ -122,9 +122,10 @@ const updateProject = asyncHandler(async (req, res) => {
 const deleteProject = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
+  await ProjectMember.deleteMany({
+    project: projectId,
+  });
   const project = await Project.findByIdAndDelete(projectId);
-
-  await ProjectMember.findByIdAndDelete(projectId);
 
   if (!project) {
     throw new apiError(404, "Project not found !");
@@ -270,8 +271,8 @@ const removeMember = asyncHandler(async (req, res) => {
     project: new mongoose.Types.ObjectId(projectId),
   });
 
-  if(!deletedMember){
-    throw new apiError(404, "Project Member not found")
+  if (!deletedMember) {
+    throw new apiError(404, "Project Member not found");
   }
 
   return res
