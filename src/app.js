@@ -46,13 +46,6 @@ app.use("/api/v1/notes/",notesRouter)
 //since the authRouter itself is  "/register", registerUser, so it (app.use) basically is adding a prefix to it , so the whole thing becomes "/api/v1/auth"  +  "/register"  =  /api/v1/auth/register , similarily for /healthCheck , the prefix was "/"
 
 
-app.get("/",(req,res)=>{
-    res.send("This is the home page !")
-})
-
-app.get("/instagram" , (req, res)=>{
-    res.send("This is an instagram page ! ")
-})
 
 
 
