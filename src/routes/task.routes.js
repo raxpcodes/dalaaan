@@ -80,7 +80,7 @@ router.route("/:projectId/t/:taskId/subtasks").post(validateProjectPermission([
 
   
 
-router.route("/:projectId/st/:subTaskId").put(validateProjectPermission(AvailableUserRoles),updateSubtaskValidator(),validate,updateSubtask)
+router.route("/:projectId/st/:subTaskId").put(validateProjectPermission([UserRolesEnum.ADMIN , UserRolesEnum.PROJECT_ADMIN]),updateSubtaskValidator(),validate,updateSubtask)
 
 
 router.route("/:projectId/st/:subTaskId").delete(validateProjectPermission([
