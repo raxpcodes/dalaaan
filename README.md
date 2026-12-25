@@ -58,8 +58,8 @@ Any logged-in user can create a project.
 ### Installation
 
 ```bash
-git clone https://github.com/raxpcodes/project-management.git
-cd project-management
+git clone https://github.com/raxpcodes/dalaaan.git
+cd dalaaan
 npm install
 ```
 
@@ -174,4 +174,4 @@ Creating and updating tasks accepts `multipart/form-data`, with files in the `at
 
 ## Acknowledgements
 
-Built from a project brief by Hitesh Choudhary . I wrote and tested the controllers by hand and each Endpoint were tested manually.No AI was used in the creation of this project.
+Built from a project brief by Hitesh Choudhary . I wrote and tested the controllers by hand and each Endpoint were tested manually.No AI was used in the writing code for  this project , however it was used for debugging purpose.
