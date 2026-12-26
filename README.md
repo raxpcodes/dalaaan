@@ -1,4 +1,4 @@
-# Dalaaan
+# Crewboard
 
 A REST API for teams to manage projects, tasks, subtasks and notes.
 Each member has a role (Admin, Project Admin or Member) that decides what they can create, edit and delete in a project.
@@ -58,8 +58,8 @@ Any logged-in user can create a project.
 ### Installation
 
 ```bash
-git clone https://github.com/raxpcodes/dalaaan.git
-cd dalaaan
+git clone https://github.com/raxpcodes/Crewboard.git
+cd Crewboard
 npm install
 ```
 
