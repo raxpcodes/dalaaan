@@ -8,7 +8,7 @@ const sendEmail = async (options) => {
   const mailGenerator = new mailgen({
     theme: "default",
     product: {
-      name: "Example",
+      name: "Crewboard",
       link: "https://www.example.com/",
     },
   });
@@ -32,7 +32,7 @@ const sendEmail = async (options) => {
   /* Creating the email options*/    
     
   const mail = {
-    from: "mail@basecampyy.com",
+    from: "mail@crewboard.com",
     to: options.email,
     subject: options.subject,
     text: emailTextual,
